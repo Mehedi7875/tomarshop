@@ -15,7 +15,7 @@ header{display:flex;justify-content:space-between;align-items:center;padding:20p
 .hero p{color:#d8c3a5;font-size:20px;max-width:600px;line-height:1.6}
 .cta{display:inline-block;background:#e85d04;color:#fff;padding:16px 34px;border-radius:999px;font-weight:700;font-size:18px;box-shadow:0 12px 30px rgba(232,93,4,.4);transition:.25s}.cta:hover{transform:translateY(-3px);background:#f48c06}
 .stats{display:flex;gap:34px;margin-top:34px}.stats b{font-size:26px;color:#f48c06;display:block}.stats span{color:#bfa887;font-size:14px}
-.heroimg{position:relative}.heroimg img.main{width:100%;height:520px;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(2deg)}
+.heroimg{position:relative;perspective:900px}.heroimg img.main{transition:transform .35s ease;transform-style:preserve-3d}.catcard{transform-style:preserve-3d;transition:transform .3s}.catcard:hover{transform:translateY(-6px) rotateX(6deg) rotateY(-6deg)}.heroimg img.main{width:100%;height:520px;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(2deg)}
 .float{position:absolute;background:#fff;color:#201304;border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
 .f1{top:26px;left:-18px}.f2{bottom:36px;right:-10px;animation-delay:1.4s}.float small{display:block;color:#e85d04}
 @keyframes float{50%{transform:translateY(-12px)}}
@@ -59,9 +59,7 @@ footer{border-top:1px solid #3d2a16;padding:36px 0;color:#9a8567;display:flex;ju
 <div class="promo"><div><h2>প্রতিদিনের সেরা অফার 🎉</h2><p>পছন্দের পণ্যে ছাড় শেষ হওয়ার আগেই অর্ডার করুন</p></div><a class="cta" href="#products-sec">এখনই দেখুন</a></div>
 
 <h2 class="sec" id="products-sec">সব পণ্য</h2><p class="sub">খুঁজুন, সাজান, পছন্দ হলেই অর্ডার করুন</p>
-<nav class="cats" id="cats"></nav>
-<div class="tools"><input id="q" placeholder="🔍 পণ্য খুঁজুন...">
-<select id="sort"><option value="">সাজান: নতুন আগে</option><option value="low">দাম: কম থেকে বেশি</option><option value="high">দাম: বেশি থেকে কম</option><option value="disc">ছাড়: বেশি আগে</option></select></div>
+
 <main id="products"></main>
 
 <h2 class="sec" id="why">কেন TomarShop?</h2><p class="sub">সহজ, নিরাপদ আর সাশ্রয়ী কেনাকাটা</p>
@@ -77,13 +75,12 @@ footer{border-top:1px solid #3d2a16;padding:36px 0;color:#9a8567;display:flex;ju
 const CATS=['সব','ছেলেদের ফ্যাশন','মেয়েদের ফ্যাশন','বাচ্চাদের পণ্য','হোম ও লিভিং','রান্নাঘর','বিউটি','ইলেকট্রনিক্স','গ্যাজেট','মুদি ও নিত্যপ্রয়োজনীয়'];
 const IMGS={'ছেলেদের ফ্যাশন':'photo-1552374196-1ab2a1c593e8','মেয়েদের ফ্যাশন':'photo-1487412720507-e7ab37603c6f','বাচ্চাদের পণ্য':'photo-1515488042361-ee00e0ddd4e4','হোম ও লিভিং':'photo-1556228453-efd6c1ff04f6','রান্নাঘর':'photo-1556911220-bff31c812dba','বিউটি':'photo-1596462502278-27bfdc403348','ইলেকট্রনিক্স':'photo-1498049794561-7780e7231661','গ্যাজেট':'photo-1550009158-9ebf69173e03','মুদি ও নিত্যপ্রয়োজনীয়':'photo-1542838132-92c53300491e'};
 let cat='সব',items=[];
-const catsEl=document.getElementById('cats'),gridEl=document.getElementById('catgrid');
-function setCat(c){cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===c));render()}
-CATS.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c===cat?' on':'');b.textContent=c;b.onclick=()=>setCat(c);catsEl.appendChild(b)});
+const gridEl=document.getElementById('catgrid');
+function setCat(c){cat=c;render()}
 CATS.slice(1).forEach(c=>{const d=document.createElement('div');d.className='catcard';d.innerHTML=`<img loading="lazy" src="https://images.unsplash.com/${IMGS[c]}?w=500&q=80" alt="${c}"><span>${c}</span>`;d.onclick=()=>{setCat(c);document.getElementById('products-sec').scrollIntoView({behavior:'smooth'})};gridEl.appendChild(d)});
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function render(){
- const q=document.getElementById('q').value.trim().toLowerCase(),s=document.getElementById('sort').value;
+ const q='',s='';
  let list=items.filter(p=>(cat==='সব'||p.category===cat)&&(!q||(p.title||'').toLowerCase().includes(q)));
  if(s==='low')list.sort((a,b)=>a.price-b.price);if(s==='high')list.sort((a,b)=>b.price-a.price);
  if(s==='disc')list.sort((a,b)=>((b.oldPrice?1-b.price/b.oldPrice:0)-(a.oldPrice?1-a.price/a.oldPrice:0)));
@@ -96,6 +93,8 @@ function render(){
   <span class="price">৳${Number(p.price).toLocaleString('bn-BD')}</span>${p.oldPrice?`<span class="old">৳${Number(p.oldPrice).toLocaleString('bn-BD')}</span>`:''}
   <a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored">অর্ডার করুন</a></div></article>`}).join('')+'</div>';
 }
-document.getElementById('q').oninput=render;document.getElementById('sort').onchange=render;
+
 fetch('products.json?v='+Date.now()).then(r=>r.json()).then(d=>{items=d.products||[];render()}).catch(()=>render());
+const hi=document.querySelector('.heroimg img.main');
+if(hi){document.querySelector('.hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hi.style.transform=`rotate(2deg) rotateY(${x*16}deg) rotateX(${-y*14}deg) scale(1.03)`});document.querySelector('.hero').addEventListener('pointerleave',()=>hi.style.transform='rotate(2deg)')}
 </script></body></html>
