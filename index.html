@@ -1,101 +1,63 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TomarShop — Online Shop</title><meta name="description" content="TomarShop — সবার জন্য সেরা অফার ও পণ্য">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Archivo:wght@800;900&display=swap" rel="stylesheet">
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TomarShop — ছেলেদের ফ্যাশন</title>
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Hind Siliguri',system-ui,sans-serif;background:#140c04;color:#f7ecda;overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{max-width:1200px;margin:auto;padding:0 20px}
-.strip{background:linear-gradient(90deg,#e85d04,#f48c06,#e85d04);background-size:200% 100%;animation:slide 8s linear infinite;color:#fff;text-align:center;padding:10px;font-weight:700;white-space:nowrap;overflow:hidden}
-@keyframes slide{to{background-position:200% 0}}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;position:sticky;top:0;background:rgba(20,12,4,.88);backdrop-filter:blur(10px);z-index:20}
-.logo{font-family:Archivo;font-size:30px;font-weight:900}.logo span{color:#f48c06}
-.nav{display:flex;gap:22px;font-weight:600}.nav a:hover{color:#f48c06}
-.hero{position:relative;padding:60px 0 40px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:-1}.b1{width:420px;height:420px;background:#e85d04;top:-120px;right:-80px}.b2{width:300px;height:300px;background:#7b2d8b;bottom:-80px;left:-100px}
-.hero h1{font-size:clamp(48px,9vw,108px);line-height:.98;margin:0;font-weight:700;letter-spacing:-1px}.hero h1 em{color:#f48c06;font-style:normal}
-.hero p{color:#d8c3a5;font-size:20px;max-width:600px;line-height:1.6}
-.cta{display:inline-block;background:#e85d04;color:#fff;padding:16px 34px;border-radius:999px;font-weight:700;font-size:18px;box-shadow:0 12px 30px rgba(232,93,4,.4);transition:.25s}.cta:hover{transform:translateY(-3px);background:#f48c06}
-.stats{display:flex;gap:34px;margin-top:34px}.stats b{font-size:26px;color:#f48c06;display:block}.stats span{color:#bfa887;font-size:14px}
-.heroimg{position:relative;perspective:900px}.heroimg img.main{transition:transform .35s ease;transform-style:preserve-3d}.catcard{transform-style:preserve-3d;transition:transform .3s}.catcard:hover{transform:translateY(-6px) rotateX(6deg) rotateY(-6deg)}.heroimg img.main{width:100%;height:520px;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.55);transform:rotate(2deg)}
-.float{position:absolute;background:#fff;color:#201304;border-radius:16px;padding:12px 16px;font-weight:700;box-shadow:0 16px 34px rgba(0,0,0,.4);animation:float 4s ease-in-out infinite}
-.f1{top:26px;left:-18px}.f2{bottom:36px;right:-10px;animation-delay:1.4s}.float small{display:block;color:#e85d04}
-@keyframes float{50%{transform:translateY(-12px)}}
-h2.sec{font-size:clamp(30px,5vw,46px);margin:56px 0 6px}.sub{color:#bfa887;margin:0 0 24px;font-size:17px}
-.catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.catcard{position:relative;border-radius:20px;overflow:hidden;height:170px;cursor:pointer;border:1px solid #3d2a16}
-.catcard img{width:100%;height:100%;object-fit:cover;transition:.4s}.catcard:hover img{transform:scale(1.1)}
-.catcard span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:17px}
-.promo{margin:60px 0;border-radius:28px;padding:44px;background:linear-gradient(120deg,#e85d04,#b83a00);display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.promo h2{margin:0;font-size:clamp(28px,5vw,44px);color:#fff}.promo p{color:#ffe3c2;margin:8px 0 0;font-size:18px}
-.promo .cta{background:#fff;color:#c2410c;box-shadow:none}
-.cats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.chip{border:1px solid #4a3520;background:#241708;padding:10px 18px;border-radius:999px;cursor:pointer;color:#f7ecda;font-size:15px;font-family:inherit}.chip.on{background:#e85d04;border-color:#e85d04;color:#fff;font-weight:700}
-.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}.tools input,.tools select{padding:14px 18px;border-radius:14px;border:1px solid #4a3520;background:#241708;color:#f7ecda;font-size:16px;flex:1;min-width:180px;font-family:inherit}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:20px}
-.card{background:#241708;border:1px solid #3d2a16;border-radius:22px;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-6px);border-color:#e85d04}
-.card img{width:100%;height:230px;object-fit:cover;background:#33200d;display:block}.card .b{padding:18px}.card h3{margin:0 0 8px;font-size:18px}
-.price{color:#f48c06;font-size:23px;font-weight:700}.old{color:#9a8567;text-decoration:line-through;margin-left:8px}
-.badge{display:inline-block;background:#e85d04;color:#fff;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:8px}
-.btn{display:block;text-align:center;background:#e85d04;color:#fff;padding:14px;border-radius:13px;font-weight:700;margin-top:14px}.btn:hover{background:#f48c06}
-.empty{border:2px dashed #4a3520;border-radius:24px;padding:70px 20px;text-align:center;color:#d8c3a5;margin-bottom:20px}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0 60px}
-.feat{background:#241708;border:1px solid #3d2a16;border-radius:22px;padding:28px}.feat .ic{font-size:36px}.feat h3{margin:12px 0 6px}.feat p{color:#bfa887;margin:0;line-height:1.6}
-footer{border-top:1px solid #3d2a16;padding:36px 0;color:#9a8567;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
-@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:36px}.heroimg img.main{height:360px}.nav{display:none}.promo{padding:30px}}
-.shelf{background:#f6efe3;color:#241708;border-radius:36px;padding:10px 28px 36px;margin-top:40px}.shelf .sub{color:#7a6a52}.marquee{background:#e85d04;color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:700;margin-top:44px;border-radius:14px}.marquee div{display:inline-block;animation:mq 18s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+*{box-sizing:border-box;margin:0}body{font-family:system-ui,-apple-system,'Hind Siliguri',sans-serif;background:#14100d;color:#fff7ec;overflow-x:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;position:sticky;top:0;background:rgba(20,16,13,.92);backdrop-filter:blur(10px);z-index:9}
+.logo{font-size:26px;font-weight:900}.logo span{color:#ff7a1a}
+.hero{text-align:center;padding:26px 5vw 4px}.hero h1{font-size:clamp(30px,6vw,60px);line-height:1.15}.hero h1 span{color:#ff7a1a}.hero p{color:#d8c7b2;margin-top:10px}
+.stage{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;padding:20px 5vw 40px;align-items:start;max-width:1300px;margin:auto}
+@media(max-width:820px){.stage{grid-template-columns:1fr}}
+.railwrap{background:linear-gradient(180deg,#2a2019,#1b1511);border:1px solid #43352a;border-radius:24px;padding:56px 10px 24px;position:relative;overflow:hidden}
+.rail{position:absolute;top:46px;left:4%;right:4%;height:8px;border-radius:99px;background:linear-gradient(180deg,#f4d9ae,#8a6a45);box-shadow:0 4px 10px #0008}
+.railwrap:before,.railwrap:after{content:"";position:absolute;top:46px;width:8px;height:72%;background:linear-gradient(#8a6a45,#3a2c20);border-radius:99px}
+.railwrap:before{left:4%}.railwrap:after{right:4%}
+.track{display:flex;gap:8px;overflow-x:auto;padding:0 7% 16px;scrollbar-width:none;perspective:1200px}
+.track::-webkit-scrollbar{display:none}
+.garment{flex:0 0 118px;cursor:pointer;text-align:center;transform-origin:top center;transition:transform .65s cubic-bezier(.2,.9,.25,1.2),opacity .4s;opacity:.7;transform:rotateY(48deg) scale(.86)}
+.garment .hook{width:34px;height:26px;margin:auto;border:4px solid #d9b77c;border-bottom:0;border-radius:30px 30px 0 0}
+.garment .hanger{width:92px;margin:-2px auto 0;background:#d9b77c;clip-path:polygon(50% 0,100% 100%,0 100%);height:26px}
+.garment img{width:118px;height:158px;object-fit:cover;border-radius:14px;border:2px solid #ffffff22;box-shadow:0 18px 30px #0009;background:#333}
+.garment .tag{display:inline-block;margin-top:8px;background:#fff7ec;color:#1c130c;font-weight:800;padding:3px 10px;border-radius:99px;font-size:13px;transform:rotate(-4deg)}
+.garment.active{opacity:1;transform:rotateY(0) scale(1.14);z-index:2}
+.garment.active img{border-color:#ff7a1a;box-shadow:0 24px 44px #000c,0 0 0 4px #ff7a1a33}
+.hint{text-align:center;color:#cbb79f;font-size:14px}
+.panel{background:#fff7ec;color:#1c130c;border-radius:24px;padding:22px;position:sticky;top:84px;box-shadow:0 24px 50px #0007}
+.panel img{width:100%;height:300px;object-fit:cover;border-radius:18px;background:#ddd}
+.panel h2{font-size:28px;margin:14px 0 6px;line-height:1.2}
+.cat{color:#8a6a45;font-weight:700;margin-top:14px}
+.price{font-size:34px;font-weight:900;color:#e85d04;margin:10px 0 2px}
+.old{color:#8b7a68;text-decoration:line-through;font-size:18px}.off{background:#ffe3cc;color:#c24e02;font-weight:800;border-radius:99px;padding:3px 10px;margin-left:8px;font-size:14px}
+.desc{color:#5d4c3c;line-height:1.6;margin:12px 0 18px}
+.buy{display:block;text-align:center;background:#ff7a1a;color:#fff;text-decoration:none;font-size:20px;font-weight:900;padding:16px;border-radius:16px}
+.buy:active{transform:scale(.98)}
+.note{text-align:center;color:#8b7a68;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#a89178;padding:10px 5vw 34px}
 </style></head><body>
-<div class="strip">🔥 প্রতিদিন নতুন অফার &nbsp;•&nbsp; সেরা দামে সেরা পণ্য &nbsp;•&nbsp; সারাদেশে ডেলিভারি &nbsp;•&nbsp; ক্যাশ অন ডেলিভারি</div>
-<div class="wrap"><header><div class="logo">Tomar<span>Shop</span></div><nav class="nav"><a href="#cats-sec">ক্যাটাগরি</a><a href="#products-sec">পণ্য</a><a href="#why">কেন আমরা</a></nav><a class="cta" style="padding:11px 24px;font-size:16px" href="#products-sec">পণ্য দেখুন ↓</a></header>
-
-<section class="hero"><div class="blob b1"></div><div class="blob b2"></div>
-<div><h1>সবার জন্য,<br><em>সবকিছু এক দোকানে।</em></h1>
-<p>ছেলেদের ও মেয়েদের ফ্যাশন, বাচ্চাদের পণ্য, হোম ও লিভিং, রান্নাঘর, বিউটি, ইলেকট্রনিক্স, গ্যাজেট আর নিত্যপ্রয়োজনীয় — সব এক জায়গায়, সেরা অফারে।</p>
-<a class="cta" href="#products-sec">অফার দেখুন 🛍️</a>
-<div class="stats"><div><b>১০+</b><span>ক্যাটাগরি</span></div><div><b>প্রতিদিন</b><span>নতুন অফার</span></div><div><b>সারাদেশে</b><span>ডেলিভারি</span></div></div></div>
-<div class="heroimg"><img class="main" src="hero.webp" alt="শপিং">
-<div class="float f1"><small>আজকের অফার</small>বিশাল ছাড় 🔥</div>
-<div class="float f2"><small>ডেলিভারি</small>সারাদেশে 🚚</div></div></section>
-
-<div class="marquee"><div>প্রতিদিন নতুন অফার ✦ ছেলেদের ফ্যাশন ✦ মেয়েদের ফ্যাশন ✦ হোম ও লিভিং ✦ গ্যাজেট ✦ বিউটি ✦ প্রতিদিন নতুন অফার ✦ ছেলেদের ফ্যাশন ✦ মেয়েদের ফ্যাশন ✦ হোম ও লিভিং ✦ গ্যাজেট ✦ বিউটি ✦&nbsp;</div></div><div class="shelf"><h2 class="sec" id="cats-sec">তাক ধরে ধরে ঘুরে দেখুন</h2><p class="sub">যা দরকার, সবই এখানে</p>
-<div class="catgrid" id="catgrid"></div>
-
-</div><div class="promo"><div><h2>প্রতিদিনের সেরা অফার 🎉</h2><p>পছন্দের পণ্যে ছাড় শেষ হওয়ার আগেই অর্ডার করুন</p></div><a class="cta" href="#products-sec">এখনই দেখুন</a></div>
-
-<h2 class="sec" id="products-sec">সেরা অফারগুলো এক নজরে</h2><p class="sub">পছন্দ হলেই অর্ডার করুন</p>
-
-<main id="products"></main>
-
-<h2 class="sec" id="why">কেন TomarShop?</h2><p class="sub">সহজ, নিরাপদ আর সাশ্রয়ী কেনাকাটা</p>
-<div class="feats">
-<div class="feat"><div class="ic">💸</div><h3>সেরা দাম</h3><p>প্রতিদিন যাচাই করা অফার আর ছাড়, যাতে কম দামে ভালো পণ্য পান।</p></div>
-<div class="feat"><div class="ic">🚚</div><h3>সারাদেশে ডেলিভারি</h3><p>ঘরে বসেই অর্ডার করুন, পণ্য পৌঁছে যাবে আপনার দরজায়।</p></div>
-<div class="feat"><div class="ic">🛡️</div><h3>নিরাপদ কেনাকাটা</h3><p>ক্যাশ অন ডেলিভারিসহ সহজ পেমেন্ট, ঝামেলাহীন অর্ডার।</p></div>
-<div class="feat"><div class="ic">⭐</div><h3>বাছাই করা পণ্য</h3><p>ফ্যাশন থেকে গ্যাজেট — প্রতিটা পণ্য যত্নে বাছাই করা।</p></div>
-</div>
-
-<footer><div class="logo" style="font-size:22px">Tomar<span>Shop</span></div><div>© TomarShop — tomarshop.xyz</div></footer></div>
+<header><div class="logo">Tomar<span>Shop</span></div><div>ছেলেদের ফ্যাশন</div></header>
+<section class="hero"><h1>হ্যাঙ্গার থেকে পছন্দ করুন,<br><span>ঘুরিয়ে দেখুন।</span></h1><p>কাপড়ে ক্লিক করলেই সামনে এসে ঘুরবে, পাশে দামসহ সব তথ্য দেখাবে।</p></section>
+<main class="stage">
+<div class="railwrap"><div class="rail"></div><div class="track" id="track"></div><div class="hint">কাপড়ে ক্লিক করুন — হ্যাঙ্গার থেকে সামনে আসবে</div></div>
+<aside class="panel" id="panel"></aside>
+</main>
+<footer>© TomarShop — পছন্দের পোশাক, সেরা দামে।</footer>
 <script>
-const CATS=['সব','ছেলেদের ফ্যাশন','মেয়েদের ফ্যাশন','বাচ্চাদের পণ্য','হোম ও লিভিং','রান্নাঘর','বিউটি','ইলেকট্রনিক্স','গ্যাজেট','মুদি ও নিত্যপ্রয়োজনীয়'];
-const IMGS={'ছেলেদের ফ্যাশন':'photo-1552374196-1ab2a1c593e8','মেয়েদের ফ্যাশন':'photo-1487412720507-e7ab37603c6f','বাচ্চাদের পণ্য':'photo-1515488042361-ee00e0ddd4e4','হোম ও লিভিং':'photo-1556228453-efd6c1ff04f6','রান্নাঘর':'photo-1556911220-bff31c812dba','বিউটি':'photo-1596462502278-27bfdc403348','ইলেকট্রনিক্স':'photo-1498049794561-7780e7231661','গ্যাজেট':'photo-1550009158-9ebf69173e03','মুদি ও নিত্যপ্রয়োজনীয়':'photo-1542838132-92c53300491e'};
-let cat='সব',items=[];
-const gridEl=document.getElementById('catgrid');
-function setCat(c){cat=c;render()}
-CATS.slice(1).forEach(c=>{const d=document.createElement('div');d.className='catcard';d.innerHTML=`<img loading="lazy" src="https://images.unsplash.com/${IMGS[c]}?w=500&q=80" alt="${c}"><span>${c}</span>`;d.onclick=()=>{setCat(c);document.getElementById('products-sec').scrollIntoView({behavior:'smooth'})};gridEl.appendChild(d)});
-function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+const demo=[
+{name:"প্রিমিয়াম কটন টি-শার্ট",category:"ছেলেদের টি-শার্ট",price:499,oldPrice:899,desc:"নরম কটন ফ্যাব্রিক, গরমেও আরামদায়ক। সব সাইজ পাওয়া যাচ্ছে।",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700&q=80",link:"#"},
+{name:"চেক ক্যাজুয়াল শার্ট",category:"ছেলেদের শার্ট",price:799,oldPrice:1299,desc:"স্টাইলিশ চেক ডিজাইন, অফিস আর আউটিং দুটোতেই মানানসই।",image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=700&q=80",link:"#"},
+{name:"সলিড পোলো টি-শার্ট",category:"ছেলেদের পোলো",price:649,oldPrice:999,desc:"ক্লাসিক পোলো লুক, প্রিমিয়াম ফিনিশিং আর আরামদায়ক ফিট।",image:"https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=700&q=80",link:"#"},
+{name:"ডেনিম শার্ট",category:"ছেলেদের শার্ট",price:1099,oldPrice:1699,desc:"মজবুত ডেনিম, যেকোনো প্যান্টের সাথে দারুণ মানায়।",image:"https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=700&q=80",link:"#"},
+{name:"গ্রাফিক টি-শার্ট",category:"ছেলেদের টি-শার্ট",price:549,oldPrice:899,desc:"ট্রেন্ডি গ্রাফিক প্রিন্ট, তরুণদের পছন্দের স্টাইল।",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=700&q=80",link:"#"},
+{name:"ফরমাল শার্ট",category:"ছেলেদের শার্ট",price:899,oldPrice:1499,desc:"অফিসের জন্য স্মার্ট ফরমাল শার্ট, রিংকল-ফ্রি ফ্যাব্রিক।",image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=700&q=80",link:"#"}
+];
+let items=demo,cur=0;
+const track=document.getElementById('track'),panel=document.getElementById('panel');
+const fmt=n=>'৳'+Number(n).toLocaleString('en-IN');
 function render(){
- const q='',s='';
- let list=items.filter(p=>(cat==='সব'||p.category===cat)&&(!q||(p.title||'').toLowerCase().includes(q)));
- if(s==='low')list.sort((a,b)=>a.price-b.price);if(s==='high')list.sort((a,b)=>b.price-a.price);
- if(s==='disc')list.sort((a,b)=>((b.oldPrice?1-b.price/b.oldPrice:0)-(a.oldPrice?1-a.price/a.oldPrice:0)));
- const el=document.getElementById('products');
- if(!list.length){el.innerHTML='<div class="empty"><h2>শীঘ্রই নতুন পণ্য আসছে 🛍️</h2><p>অফার দেখতে আবার আসুন।</p></div>';return}
- el.innerHTML='<div class="grid">'+list.map(p=>{
-  const d=p.oldPrice&&p.oldPrice>p.price?Math.round((1-p.price/p.oldPrice)*100):0;
-  return `<article class="card">${p.image?`<img src="${esc(p.image)}" alt="${esc(p.title)}" loading="lazy">`:''}<div class="b">
-  ${d?`<span class="badge">-${d}% ছাড়</span>`:''}<h3>${esc(p.title)}</h3>
-  <span class="price">৳${Number(p.price).toLocaleString('bn-BD')}</span>${p.oldPrice?`<span class="old">৳${Number(p.oldPrice).toLocaleString('bn-BD')}</span>`:''}
-  <a class="btn" href="${esc(p.link)}" target="_blank" rel="noopener nofollow sponsored">অর্ডার করুন</a></div></article>`}).join('')+'</div>';
+ track.innerHTML=items.map((p,i)=>`<div class="garment ${i===cur?'active':''}" onclick="pick(${i})"><div class="hook"></div><div class="hanger"></div><img src="${p.image}" alt="${p.name}"><br><span class="tag">${fmt(p.price)}</span></div>`).join('');
+ const p=items[cur],off=p.oldPrice?Math.round((1-p.price/p.oldPrice)*100):0;
+ panel.innerHTML=`<img src="${p.image}" alt="${p.name}"><div class="cat">${p.category||'ছেলেদের ফ্যাশন'}</div><h2>${p.name}</h2><div class="price">${fmt(p.price)} ${p.oldPrice?`<span class="old">${fmt(p.oldPrice)}</span><span class="off">${off}% ছাড়</span>`:''}</div><p class="desc">${p.desc||'বিস্তারিত জানতে অর্ডার বাটনে ক্লিক করুন।'}</p><a class="buy" href="${p.link||'#'}" target="_blank" rel="noopener">অর্ডার করুন</a><div class="note">ক্যাশ অন ডেলিভারি সুবিধা থাকতে পারে</div>`;
+ const el=track.children[cur]; if(el) el.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
 }
-
-fetch('products.json?v='+Date.now()).then(r=>r.json()).then(d=>{items=d.products||[];render()}).catch(()=>render());
-const hi=document.querySelector('.heroimg img.main');
-if(hi){document.querySelector('.hero').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hi.style.transform=`rotate(2deg) rotateY(${x*16}deg) rotateX(${-y*14}deg) scale(1.03)`});document.querySelector('.hero').addEventListener('pointerleave',()=>hi.style.transform='rotate(2deg)')}
+function pick(i){cur=i;render()}
+fetch('products.json').then(r=>r.json()).then(d=>{const list=(d.products||[]).filter(p=>p&&p.name);if(list.length){items=list;cur=0;}render()}).catch(()=>render());
+render();
 </script></body></html>
