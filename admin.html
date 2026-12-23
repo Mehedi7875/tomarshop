@@ -1,0 +1,26 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TomarShop Admin</title><style>body{font-family:system-ui;background:#171008;color:#f5ead9;margin:0;padding:20px;max-width:760px;margin:auto}
+input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #4a3520;background:#241708;color:#f5ead9;font-size:16px;box-sizing:border-box}
+button{background:#e85d04;color:#fff;font-weight:800;border:0;cursor:pointer}.row{background:#241708;padding:14px;border-radius:12px;margin:10px 0}
+small{color:#cbb99e;line-height:1.6}</style></head><body>
+<h1>TomarShop — পণ্য যোগ করুন</h1>
+<small>১) নিচে পণ্য যোগ/মুছুন (এই ব্রাউজারে সেভ থাকে)। ২) “products.json ডাউনলোড” চাপুন। ৩) GitHub repo-তে products.json ফাইলটা replace করে commit করুন — ১-২ মিনিটে সাইটে লাইভ হবে।</small>
+<input id="title" placeholder="পণ্যের নাম *"><select id="category"></select>
+<input id="price" type="number" placeholder="দাম (৳) *"><input id="oldPrice" type="number" placeholder="আগের দাম (৳, ছাড় থাকলে)">
+<input id="image" placeholder="ছবির লিংক (image URL)"><input id="link" placeholder="অর্ডার লিংক *">
+<button onclick="add()">➕ পণ্য যোগ করুন</button>
+<button onclick="download()">⬇️ products.json ডাউনলোড করুন</button>
+<div id="list"></div>
+<script>
+const CATS=['ছেলেদের ফ্যাশন','মেয়েদের ফ্যাশন','বাচ্চাদের পণ্য','হোম ও লিভিং','রান্নাঘর','বিউটি','ইলেকট্রনিক্স','গ্যাজেট','মুদি ও নিত্যপ্রয়োজনীয়'];
+category.innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+let items=JSON.parse(localStorage.getItem('tomarshop_products')||'null');
+function save(){localStorage.setItem('tomarshop_products',JSON.stringify(items));show()}
+function show(){list.innerHTML=items.map((p,i)=>`<div class="row"><b>${p.title}</b> — ৳${p.price} (${p.category})<br><small>${p.link}</small>
+<button onclick="items.splice(${i},1);save()">🗑️ মুছুন</button></div>`).join('')||'<p>কোনো পণ্য নেই।</p>'}
+function add(){if(!title.value||!price.value||!link.value)return alert('নাম, দাম, অর্ডার লিংক লাগবে');
+items.unshift({title:title.value,category:category.value,price:+price.value,oldPrice:+oldPrice.value||null,image:image.value,link:link.value});
+title.value=price.value=oldPrice.value=image.value=link.value='';save()}
+function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({products:items},null,2)],{type:'application/json'}));a.download='products.json';a.click()}
+if(items){show()}else{fetch('products.json').then(r=>r.json()).then(d=>{items=d.products||[];save()}).catch(()=>{items=[];show()})}
+</script></body></html>
