@@ -1,26 +1,96 @@
 <!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TomarShop Admin</title><style>body{font-family:system-ui;background:#171008;color:#f5ead9;margin:0;padding:20px;max-width:760px;margin:auto}
+<title>TomarShop Admin</title><style>
+body{font-family:system-ui;background:#171008;color:#f5ead9;margin:0;padding:20px;max-width:760px;margin:auto}
 input,select,button{width:100%;padding:13px;margin:7px 0;border-radius:10px;border:1px solid #4a3520;background:#241708;color:#f5ead9;font-size:16px;box-sizing:border-box}
-button{background:#e85d04;color:#fff;font-weight:800;border:0;cursor:pointer}.row{background:#241708;padding:14px;border-radius:12px;margin:10px 0}
-small{color:#cbb99e;line-height:1.6}</style></head><body>
-<h1>TomarShop — পণ্য যোগ করুন</h1>
-<small>১) নিচে পণ্য যোগ/মুছুন (এই ব্রাউজারে সেভ থাকে)। ২) “products.json ডাউনলোড” চাপুন। ৩) GitHub repo-তে products.json ফাইলটা replace করে commit করুন — ১-২ মিনিটে সাইটে লাইভ হবে।</small>
-<input id="title" placeholder="পণ্যের নাম *"><select id="category"></select>
-<input id="price" type="number" placeholder="দাম (৳) *"><input id="oldPrice" type="number" placeholder="আগের দাম (৳, ছাড় থাকলে)">
-<input id="image" placeholder="ছবির লিংক (image URL)"><input id="link" placeholder="অর্ডার লিংক *">
+button{background:#e85d04;color:#fff;font-weight:800;border:0;cursor:pointer}
+button.alt{background:#2e5e2e}button.grey{background:#444}
+.row{background:#241708;padding:14px;border-radius:12px;margin:10px 0;display:flex;gap:12px;align-items:center}
+.row img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+.row div{flex:1}.row button{width:auto;padding:8px 12px;font-size:14px}
+small{color:#cbb99e;line-height:1.7}label{font-size:14px;color:#cbb99e}
+#preview{max-width:180px;border-radius:12px;display:none;margin:8px 0}
+#msg{white-space:pre-line;color:#9fe89f;line-height:1.7}
+</style></head><body>
+<h1>TomarShop — অ্যাডমিন প্যানেল</h1>
+<small>১) নিচের ফর্মে পণ্যের নাম, ক্যাটাগরি, দাম, ছবি আর অর্ডার লিংক দিয়ে “পণ্য যোগ করুন” চাপুন।<br>
+২) তারপর “🚀 সাইটে পাবলিশ করুন” চাপলেই ১–২ মিনিটে <b>tomarshop.xyz</b>-এ লাইভ হয়ে যাবে।<br>
+প্রথমবার পাবলিশের জন্য একটা GitHub token লাগবে — নিচে ধাপ দেওয়া আছে, একবার বসালেই এই ফোনে সেভ থাকবে।</small>
+<input id="title" placeholder="পণ্যের নাম *">
+<select id="category"></select>
+<input id="price" type="number" placeholder="দাম (৳) — না দিলে “দাম জানতে মেসেজ করুন” দেখাবে">
+<input id="oldPrice" type="number" placeholder="আগের দাম (৳, ছাড় থাকলে)">
+<input id="sizes" placeholder="সাইজ (যেমন: M, L, XL)">
+<label>পণ্যের ছবি বেছে নিন (ফোনের গ্যালারি থেকে):</label>
+<input id="photo" type="file" accept="image/*">
+<img id="preview">
+<input id="image" placeholder="অথবা ছবির লিংক (image URL)">
+<input id="link" placeholder="অর্ডার লিংক * (যেখানে ক্লিক করলে অর্ডার হবে)">
 <button onclick="add()">➕ পণ্য যোগ করুন</button>
-<button onclick="download()">⬇️ products.json ডাউনলোড করুন</button>
 <div id="list"></div>
+<h2>🚀 সাইটে পাবলিশ</h2>
+<small>Token বানানোর ধাপ (একবারই):<br>
+১) <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" style="color:#ffb26b">এই লিংকে যান</a> (GitHub-এ লগইন থাকতে হবে)<br>
+২) Token name: <b>tomarshop</b> · Expiration: <b>1 year</b><br>
+৩) Repository access: <b>Only select repositories</b> → <b>tomarshop</b> বেছে নিন<br>
+৪) Permissions → Repository permissions → <b>Contents</b> → <b>Read and write</b><br>
+৫) Generate token → token-টা কপি করে নিচে বসান। কারো সাথে শেয়ার করবেন না।</small>
+<input id="token" type="password" placeholder="GitHub token (github_pat_...)">
+<button class="alt" onclick="publish()">🚀 সাইটে পাবলিশ করুন</button>
+<button class="grey" onclick="download()">⬇️ products.json ডাউনলোড (ব্যাকআপ)</button>
+<p id="msg"></p>
 <script>
-const CATS=['ছেলেদের ফ্যাশন','মেয়েদের ফ্যাশন','বাচ্চাদের পণ্য','হোম ও লিভিং','রান্নাঘর','বিউটি','ইলেকট্রনিক্স','গ্যাজেট','মুদি ও নিত্যপ্রয়োজনীয়'];
-category.innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
-let items=JSON.parse(localStorage.getItem('tomarshop_products')||'null');
-function save(){localStorage.setItem('tomarshop_products',JSON.stringify(items));show()}
-function show(){list.innerHTML=items.map((p,i)=>`<div class="row"><b>${p.title}</b> — ৳${p.price} (${p.category})<br><small>${p.link}</small>
-<button onclick="items.splice(${i},1);save()">🗑️ মুছুন</button></div>`).join('')||'<p>কোনো পণ্য নেই।</p>'}
-function add(){if(!title.value||!price.value||!link.value)return alert('নাম, দাম, অর্ডার লিংক লাগবে');
-items.unshift({title:title.value,category:category.value,price:+price.value,oldPrice:+oldPrice.value||null,image:image.value,link:link.value});
-title.value=price.value=oldPrice.value=image.value=link.value='';save()}
-function download(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({products:items},null,2)],{type:'application/json'}));a.download='products.json';a.click()}
-if(items){show()}else{fetch('products.json').then(r=>r.json()).then(d=>{items=d.products||[];save()}).catch(()=>{items=[];show()})}
+const CATS=['ছেলেদের পোশাক','মেয়েদের পোশাক','বাচ্চাদের পোশাক','জুতা ও স্যান্ডেল','ব্যাগ ও অ্যাক্সেসরিজ','ঘড়ি ও অন্যান্য','হোম ও লিভিং','রান্নাঘর','বিউটি','ইলেকট্রনিক্স','গ্যাজেট','মুদি ও নিত্যপ্রয়োজনীয়'];
+const $=id=>document.getElementById(id);
+$('category').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');
+let items=JSON.parse(localStorage.getItem('ts_products')||'null');
+let photoData='';
+async function boot(){
+  if(!items){try{const d=await fetch('products.json?v='+Date.now()).then(r=>r.json());items=d.products||[]}catch(e){items=[]}}
+  $('token').value=localStorage.getItem('ts_token')||'';
+  render();
+}
+$('photo').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();img.onload=()=>{
+    const max=900,sc=Math.min(1,max/Math.max(img.width,img.height));
+    const cv=document.createElement('canvas');cv.width=img.width*sc;cv.height=img.height*sc;
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    photoData=cv.toDataURL('image/jpeg',0.82);
+    $('preview').src=photoData;$('preview').style.display='block';
+  };img.src=URL.createObjectURL(f);
+});
+function save(){localStorage.setItem('ts_products',JSON.stringify(items));render()}
+function render(){
+  $('list').innerHTML=items.length?items.map((p,i)=>`<div class="row"><img src="${p.image||''}"><div><b>${p.name}</b><br><small>${p.category} · ${p.price?'৳'+p.price:'দাম নেই'}${p.sizes?' · '+p.sizes:''}</small></div><button class="grey" onclick="del(${i})">মুছুন</button></div>`).join(''):'<p><small>এখনো কোনো পণ্য নেই।</small></p>';
+}
+function add(){
+  const name=$('title').value.trim(),link=$('link').value.trim();
+  if(!name||!link){alert('পণ্যের নাম আর অর্ডার লিংক অবশ্যই দিতে হবে');return}
+  items.unshift({id:Date.now(),name,category:$('category').value,price:Number($('price').value)||0,old_price:Number($('oldPrice').value)||0,sizes:$('sizes').value.trim(),image:photoData||$('image').value.trim(),link,featured:true});
+  photoData='';$('preview').style.display='none';
+  ['title','price','oldPrice','sizes','image','link'].forEach(i=>$(i).value='');$('photo').value='';
+  save();$('msg').textContent='✅ পণ্য যোগ হয়েছে। এখন নিচে “🚀 সাইটে পাবলিশ করুন” চাপুন।';
+}
+function del(i){if(confirm('এই পণ্যটা মুছবেন?')){items.splice(i,1);save()}}
+function download(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({products:items},null,2)],{type:'application/json'}));
+  a.download='products.json';a.click();
+}
+async function publish(){
+  const token=$('token').value.trim();
+  if(!token){alert('আগে উপরের ধাপ অনুযায়ী GitHub token বানিয়ে বসান');return}
+  localStorage.setItem('ts_token',token);
+  $('msg').textContent='পাবলিশ হচ্ছে...';
+  const api='https://api.github.com/repos/Mehedi7875/tomarshop/contents/products.json';
+  const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github+json'};
+  try{
+    const cur=await fetch(api,{headers}).then(r=>r.json());
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify({products:items}))));
+    const r=await fetch(api,{method:'PUT',headers,body:JSON.stringify({message:'Update products from admin panel',content,sha:cur.sha})});
+    if(!r.ok)throw new Error((await r.json()).message||r.status);
+    $('msg').textContent='✅ পাবলিশ হয়ে গেছে! ১–২ মিনিট পর tomarshop.xyz খুলে দেখুন।';
+  }catch(e){$('msg').textContent='❌ পাবলিশ হয়নি: '+e.message+'\nToken-এর Contents permission “Read and write” আছে কিনা দেখুন।'}
+}
+boot();
 </script></body></html>
